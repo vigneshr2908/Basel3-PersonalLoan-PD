@@ -1,0 +1,62 @@
+2026-07-21 19:24:41,015 | INFO | Basel_PD | Starting Basel III PD Pipeline
+2026-07-21 19:24:41,112 | INFO | Basel_PD | Dataset shape: (10000, 23)
+2026-07-21 19:24:41,113 | INFO | Basel_PD | Dataset Loaded
+2026-07-25 16:04:10,815 | INFO | Basel_PD | Starting Basel III PD Pipeline
+2026-07-25 16:04:10,943 | INFO | Basel_PD | ======================================================================
+2026-07-25 16:04:10,943 | INFO | Basel_PD | SCHEMA VALIDATOR INITIALIZED
+2026-07-25 16:04:10,943 | INFO | Basel_PD | ======================================================================
+2026-07-25 16:04:10,944 | INFO | Basel_PD | Starting schema validation...
+2026-07-25 16:04:10,944 | INFO | Basel_PD | Empty dataset validation passed
+2026-07-25 16:04:10,944 | INFO | Basel_PD | PASS : Required columns validation
+2026-07-25 16:04:10,946 | INFO | Basel_PD | PASS : Primary key validation.
+2026-07-25 16:04:10,947 | INFO | Basel_PD | PASS : Target column validation.
+2026-07-25 16:04:10,948 | INFO | Basel_PD | Schema validation completed successfully.
+2026-08-03 16:01:11,352 | INFO | Basel_PD | Starting Basel III PD Pipeline
+2026-08-03 16:01:11,432 | INFO | Basel_PD | ======================================================================
+2026-08-03 16:01:11,432 | INFO | Basel_PD | SCHEMA VALIDATOR INITIALIZED
+2026-08-03 16:01:11,432 | INFO | Basel_PD | ======================================================================
+2026-08-03 16:03:26,147 | INFO | Basel_PD | Starting Basel III PD Pipeline
+2026-08-03 16:03:26,184 | INFO | Basel_PD | ======================================================================
+2026-08-03 16:03:26,185 | INFO | Basel_PD | SCHEMA VALIDATOR INITIALIZED
+2026-08-03 16:03:26,185 | INFO | Basel_PD | ======================================================================
+2026-08-03 16:03:26,185 | INFO | Basel_PD | Starting schema validation...
+2026-08-03 16:03:26,185 | INFO | Basel_PD | Empty dataset validation passed
+2026-08-03 16:03:26,186 | INFO | Basel_PD | PASS : Required columns validation
+2026-08-03 16:03:26,293 | INFO | Basel_PD | PASS : Primary key validation.
+2026-08-03 16:03:26,297 | INFO | Basel_PD | PASS : Target column validation.
+2026-08-03 16:03:26,297 | ERROR | Basel_PD | Pipeline Aborted: 'NoneType' object has no attribute 'items'
+2026-08-03 17:07:25,261 | INFO | Basel_PD | Starting Basel III PD Pipeline
+2026-08-03 17:07:25,295 | INFO | Basel_PD | ======================================================================
+2026-08-03 17:07:25,295 | INFO | Basel_PD | SCHEMA VALIDATOR INITIALIZED
+2026-08-03 17:07:25,296 | INFO | Basel_PD | ======================================================================
+2026-08-03 17:07:25,296 | INFO | Basel_PD | Starting schema validation...
+2026-08-03 17:07:25,296 | INFO | Basel_PD | Empty dataset validation passed
+2026-08-03 17:07:25,297 | INFO | Basel_PD | PASS : Required columns validation
+2026-08-03 17:07:25,297 | INFO | Basel_PD | PASS : Primary key validation.
+2026-08-03 17:07:25,298 | INFO | Basel_PD | PASS : Target column validation.
+2026-08-03 17:07:25,299 | ERROR | Basel_PD | Pipeline Aborted: loan_id: Expected=object, Actual=int64
+annual_income: Expected=float64, Actual=int64
+employment_type: Expected=object, Actual=str
+employment_length_yrs: Expected=float64, Actual=int64
+home_ownership: Expected=object, Actual=str
+loan_amount: Expected=float64, Actual=int64
+purpose: Expected=object, Actual=str
+grade: Expected=object, Actual=str
+region: Expected=object, Actual=str
+2026-08-03 17:15:53,196 | INFO | Basel_PD | Starting Basel III PD Pipeline
+2026-08-03 17:15:53,223 | INFO | Basel_PD | ======================================================================
+2026-08-03 17:15:53,223 | INFO | Basel_PD | SCHEMA VALIDATOR INITIALIZED
+2026-08-03 17:15:53,223 | INFO | Basel_PD | ======================================================================
+2026-08-03 17:15:53,223 | INFO | Basel_PD | Starting schema validation...
+2026-08-03 17:15:53,223 | INFO | Basel_PD | Empty dataset validation passed
+2026-08-03 17:15:53,224 | INFO | Basel_PD | PASS : Required columns validation
+2026-08-03 17:15:53,225 | INFO | Basel_PD | PASS : Primary key validation.
+2026-08-03 17:15:53,225 | INFO | Basel_PD | PASS : Target column validation.
+2026-08-03 17:15:53,227 | INFO | Basel_PD | PASS : Datatype validation.
+2026-08-03 17:15:53,338 | INFO | Basel_PD | PASS : Nullable column validation.
+2026-08-03 17:15:53,338 | INFO | Basel_PD | PASS : Unexpected column validation.
+2026-08-03 17:15:53,348 | INFO | Basel_PD | Validation report exported successfully.
+2026-08-03 17:15:53,349 | INFO | Basel_PD | ============================================================
+2026-08-03 17:15:53,349 | INFO | Basel_PD | SCHEMA VALIDATION COMPLETED
+2026-08-03 17:15:53,349 | INFO | Basel_PD | ============================================================
+2026-08-03 17:15:53,349 | INFO | Basel_PD | Schema validation completed successfully.

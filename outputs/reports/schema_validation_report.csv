@@ -1,0 +1,8 @@
+Validation,Status,Message
+Empty Dataset,PASS,Dataset contains 10000 records.
+Required Columns,PASS,All mandatory columns are present.
+Primary Key,PASS,loan_id is unique.
+Target Column,PASS,Binary target verified.
+Data Types,PASS,All column datatypes are valid.
+Nullable Columns,PASS,Nullable validation passed.
+Unexpected Columns,PASS,No unexpected columns.

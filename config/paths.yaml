@@ -1,0 +1,5 @@
+raw_data: data/raw/Kotak_Customer_data_Raw.csv
+processed_data: data/processed/
+modelss: models/
+reports: outputs/reports/
+figures: outputs/figures/

@@ -1,0 +1,17 @@
+project:
+  name: Basel III PD Modelling
+  version: 1.0.0
+
+dataset:
+  target: default
+  primary_key: loan_id
+  random_seed: 42
+  train_size: 0.7
+  validation_size: 0.15
+  test_size: 0.15
+
+logging:
+  level: INFO
+
+reports:
+  output_directory: outputs/reports
