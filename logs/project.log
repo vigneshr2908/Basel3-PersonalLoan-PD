@@ -60,3 +60,20 @@ region: Expected=object, Actual=str
 2026-08-03 17:15:53,349 | INFO | Basel_PD | SCHEMA VALIDATION COMPLETED
 2026-08-03 17:15:53,349 | INFO | Basel_PD | ============================================================
 2026-08-03 17:15:53,349 | INFO | Basel_PD | Schema validation completed successfully.
+2026-08-10 16:08:12,017 | INFO | Basel_PD | ########## PHASE 8 - STEP 2: DATA PROFILING DEMO START ##########
+2026-08-10 16:08:52,421 | INFO | Basel_PD | ########## PHASE 8 - STEP 2: DATA PROFILING DEMO START ##########
+2026-08-10 16:13:20,677 | INFO | Basel_PD | ########## PHASE 8 - STEP 2: DATA PROFILING DEMO START ##########
+2026-08-10 16:13:20,682 | INFO | Basel_PD | Loading raw data from data/raw/Kotak_Customer_data_Raw.csv
+2026-08-10 16:13:20,973 | INFO | Basel_PD | Loaded dataset: 10000 rows, 23 columns
+2026-08-10 16:13:20,975 | INFO | Basel_PD | DataProfiler initialized | rows = 10000 | columns = 23
+2026-08-10 16:13:21,006 | INFO | Basel_PD | === Starting full data profiling run ===
+2026-08-10 16:13:21,031 | INFO | Basel_PD | Generating structural profile of the dataset
+2026-08-10 16:13:21,116 | INFO | Basel_PD | Structural profile generated | rows = 23 | columns = 5
+2026-08-10 16:13:21,116 | INFO | Basel_PD | Generating statistical profile of the dataset
+2026-08-10 16:13:21,146 | INFO | Basel_PD | Statistical profile complete for 18 numeric columns
+2026-08-10 16:13:21,147 | INFO | Basel_PD | Running categorical profile...
+2026-08-10 16:13:21,156 | INFO | Basel_PD | Categorical profile complete for 5 columns
+2026-08-10 16:13:21,156 | INFO | Basel_PD | Checking duplicates on primary key 'loan_id'...
+2026-08-10 16:13:21,157 | INFO | Basel_PD | No duplicate primary keys found.
+2026-08-10 16:13:21,158 | INFO | Basel_PD | === Full data profiling run complete ===
+2026-08-10 16:13:21,181 | INFO | Basel_PD | ########## PHASE 8 - STEP 2: DATA PROFILING DEMO END ##########

@@ -9,9 +9,37 @@ dataset:
   train_size: 0.7
   validation_size: 0.15
   test_size: 0.15
+  raw_path: data/raw/Kotak_Customer_data_Raw.csv
 
 logging:
   level: INFO
 
 reports:
   output_directory: outputs/reports
+  phase08_directory: outputs/phase08_profiling
+
+data_quality:
+  bounds:
+    credit_score: {min: 300, max: 900}
+    age: {min: 18, max: 100}
+    dti: {min: 0, max: 100}
+    utilization: {min: 0, max: 1}
+    interest_rate: {min: 0, max: 60}
+    loan_amount: {min: 1}
+    term_months: {allowed: [12, 24, 36, 48, 60, 84]}
+    employment_length_yrs: {min: 0, max: 60}
+    account_age_years: {min: 0}
+    credit_history_length_yrs: {min: 0}
+    delinq_2yrs: {min: 0}
+    derogatory_public_records: {min: 0}
+    inquiries_6m: {min: 0}
+    num_open_accounts: {min: 0}
+  mandatory_columns:
+    - loan_id
+    - loan_amount
+    - term_months
+    - credit_score
+    - dti
+    - annual_income
+    - default
+  outlier_iqr_multiplier: 1.5
