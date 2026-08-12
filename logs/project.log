@@ -77,3 +77,25 @@ region: Expected=object, Actual=str
 2026-08-10 16:13:21,157 | INFO | Basel_PD | No duplicate primary keys found.
 2026-08-10 16:13:21,158 | INFO | Basel_PD | === Full data profiling run complete ===
 2026-08-10 16:13:21,181 | INFO | Basel_PD | ########## PHASE 8 - STEP 2: DATA PROFILING DEMO END ##########
+2026-08-12 16:31:46,781 | INFO | Basel_PD | Starting Phase 8: Data Profiling & Data Quality Assessment
+2026-08-12 16:31:46,820 | INFO | Basel_PD | Configuration loaded from config\config.yaml | sections=['project', 'dataset', 'logging', 'reports', 'data_quality']
+2026-08-12 16:33:38,894 | INFO | Basel_PD | Starting Phase 8: Data Profiling & Data Quality Assessment
+2026-08-12 16:33:38,899 | INFO | Basel_PD | Configuration loaded from config\config.yaml | sections=['project', 'data', 'logging', 'reports', 'data_quality']
+2026-08-12 16:34:37,358 | INFO | Basel_PD | Starting Phase 8: Data Profiling & Data Quality Assessment
+2026-08-12 16:34:37,363 | INFO | Basel_PD | Configuration loaded from config\config.yaml | sections=['project', 'data', 'logging', 'reports', 'data_quality']
+2026-08-12 16:34:37,363 | INFO | Basel_PD | Loading raw data from data\raw\Kotak_Customer_data_Raw.csv
+2026-08-12 16:34:37,570 | INFO | Basel_PD | Raw data loaded | rows=10000 | columns=23
+2026-08-12 16:34:37,571 | INFO | Basel_PD | DataProfiler initialized | rows = 10000 | columns = 23
+2026-08-12 16:34:37,571 | INFO | Basel_PD | === Starting full data profiling run ===
+2026-08-12 16:34:37,571 | INFO | Basel_PD | Generating structural profile of the dataset
+2026-08-12 16:34:37,714 | INFO | Basel_PD | Structural profile generated | rows = 23 | columns = 5
+2026-08-12 16:34:37,714 | INFO | Basel_PD | Generating statistical profile of the dataset
+2026-08-12 16:34:37,798 | INFO | Basel_PD | Statistical profile complete for 18 numeric columns
+2026-08-12 16:34:37,833 | INFO | Basel_PD | Running categorical profile...
+2026-08-12 16:34:37,923 | INFO | Basel_PD | Categorical profile complete for 5 columns
+2026-08-12 16:34:37,924 | INFO | Basel_PD | Checking duplicates on primary key 'loan_id'...
+2026-08-12 16:34:37,925 | INFO | Basel_PD | No duplicate primary keys found.
+2026-08-12 16:34:37,926 | INFO | Basel_PD | === Full data profiling run complete ===
+2026-08-12 16:34:37,958 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\structural_profile.csv | rows = 23 | columns = 5
+2026-08-12 16:34:37,962 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\statistical_profile.csv | rows = 18 | columns = 8
+2026-08-12 16:34:37,965 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\categorical_profile.csv | rows = 5 | columns = 4

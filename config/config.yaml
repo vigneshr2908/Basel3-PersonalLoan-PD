@@ -2,7 +2,7 @@ project:
   name: Basel III PD Modelling
   version: 1.0.0
 
-dataset:
+data:
   target: default
   primary_key: loan_id
   random_seed: 42
