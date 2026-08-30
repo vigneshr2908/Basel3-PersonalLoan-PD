@@ -18,30 +18,29 @@ import pandas as pd
 from src.ingestion.logger import setup_logger
 log = setup_logger()
 
-def load_raw_data(raw_path: str) -> pd.DataFrame:
+def load_raw_data(cfg: dict) -> pd.DataFrame:
     """
-    Load the raw dataset from CSV.
+    Load the raw modelling dataset defined in config.
 
     Parameters
     ----------
-    raw_path : str
-        Path to the raw CSV, normally cfg['dataset']['raw_path'].
+    cfg : dict
+        Project configuration. Expects cfg['data']['raw_path'].
 
     Returns
     -------
     pd.DataFrame
     """
-    path = Path(raw_path)
-    log.info("Loading raw data from %s", path)
+    raw_path = Path(cfg["data"]["raw_path"])
+    log.info("Loading raw data from %s", raw_path)
 
-    if not path.exists():
-        log.error("Raw data file not found at %s", path)
-        raise FileNotFoundError(f"Raw data file not found: {path}")
+    if not raw_path.exists():
+        log.error("Raw data file not found at %s", raw_path)
+        raise FileNotFoundError(f"Raw data not found: {raw_path}")
 
-    df = pd.read_csv(path)
+    df = pd.read_csv(raw_path)
     log.info("Raw data loaded | rows=%d | columns=%d", df.shape[0], df.shape[1])
     return df
-
 
 def save_dataframe(df: pd.DataFrame, output_dir: str, filename:str) -> Path:
     """

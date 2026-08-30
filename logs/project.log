@@ -99,3 +99,389 @@ region: Expected=object, Actual=str
 2026-08-12 16:34:37,958 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\structural_profile.csv | rows = 23 | columns = 5
 2026-08-12 16:34:37,962 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\statistical_profile.csv | rows = 18 | columns = 8
 2026-08-12 16:34:37,965 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\categorical_profile.csv | rows = 5 | columns = 4
+2026-08-29 14:59:11,444 | INFO | Basel_PD | =========== PIPELINE RUN START ===========
+2026-08-29 14:59:11,469 | INFO | Basel_PD | Configuration loaded from config\config.yaml | sections=['project', 'data', 'logging', 'reports', 'data_quality']
+2026-08-29 15:05:42,663 | INFO | Basel_PD | =========== PIPELINE RUN START ===========
+2026-08-29 15:05:42,669 | INFO | Basel_PD | Configuration loaded from config\config.yaml | sections=['project', 'data', 'logging', 'reports', 'data_quality']
+2026-08-29 15:05:42,669 | INFO | Basel_PD | Loading raw data from data\raw\Kotak_Customer_data_Raw.csv
+2026-08-29 15:05:42,927 | INFO | Basel_PD | Raw data loaded | rows=10000 | columns=23
+2026-08-29 15:05:42,930 | INFO | Basel_PD | ########## PHASE 8: DATA PROFILING & DQ ASSESSMENT - START ##########
+2026-08-29 15:08:13,051 | INFO | Basel_PD | =========== PIPELINE RUN START ===========
+2026-08-29 15:08:13,058 | INFO | Basel_PD | Configuration loaded from config\config.yaml | sections=['project', 'data', 'logging', 'reports', 'data_quality']
+2026-08-29 15:08:13,058 | INFO | Basel_PD | Loading raw data from data\raw\Kotak_Customer_data_Raw.csv
+2026-08-29 15:08:13,095 | INFO | Basel_PD | Raw data loaded | rows=10000 | columns=23
+2026-08-29 15:08:13,095 | INFO | Basel_PD | ########## PHASE 8: DATA PROFILING & DQ ASSESSMENT - START ##########
+2026-08-29 15:08:13,095 | INFO | Basel_PD | DataProfiler initialized | rows = 10000 | columns = 23
+2026-08-29 15:08:13,095 | INFO | Basel_PD | === Starting full data profiling run ===
+2026-08-29 15:08:13,095 | INFO | Basel_PD | Generating structural profile of the dataset
+2026-08-29 15:08:13,684 | INFO | Basel_PD | Structural profile generated | rows = 23 | columns = 5
+2026-08-29 15:08:13,684 | INFO | Basel_PD | Generating statistical profile of the dataset
+2026-08-29 15:08:13,733 | INFO | Basel_PD | Statistical profile complete for 18 numeric columns
+2026-08-29 15:08:13,733 | INFO | Basel_PD | Running categorical profile...
+2026-08-29 15:08:13,744 | INFO | Basel_PD | Categorical profile complete for 5 columns
+2026-08-29 15:08:13,744 | INFO | Basel_PD | Checking duplicates on primary key 'loan_id'...
+2026-08-29 15:08:13,745 | INFO | Basel_PD | No duplicate primary keys found.
+2026-08-29 15:08:13,746 | INFO | Basel_PD | === Full data profiling run complete ===
+2026-08-29 15:08:13,762 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\structural_profile.csv | rows = 23 | columns = 5
+2026-08-29 15:08:13,764 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\statistical_profile.csv | rows = 18 | columns = 8
+2026-08-29 15:08:13,765 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\categorical_profile.csv | rows = 5 | columns = 4
+2026-08-29 15:08:13,768 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\duplicate_report.csv | rows = 1 | columns = 2
+2026-08-29 15:08:13,768 | INFO | Basel_PD | DataQualityChecker initialised | rows=10000 | columns=23
+2026-08-29 15:11:16,569 | INFO | Basel_PD | =========== PIPELINE RUN START ===========
+2026-08-29 15:11:16,580 | INFO | Basel_PD | Configuration loaded from config\config.yaml | sections=['project', 'data', 'logging', 'reports', 'data_quality']
+2026-08-29 15:11:16,581 | INFO | Basel_PD | Loading raw data from data\raw\Kotak_Customer_data_Raw.csv
+2026-08-29 15:11:16,631 | INFO | Basel_PD | Raw data loaded | rows=10000 | columns=23
+2026-08-29 15:11:16,632 | INFO | Basel_PD | ########## PHASE 8: DATA PROFILING & DQ ASSESSMENT - START ##########
+2026-08-29 15:11:16,632 | INFO | Basel_PD | DataProfiler initialized | rows = 10000 | columns = 23
+2026-08-29 15:11:16,632 | INFO | Basel_PD | === Starting full data profiling run ===
+2026-08-29 15:11:16,632 | INFO | Basel_PD | Generating structural profile of the dataset
+2026-08-29 15:11:16,650 | INFO | Basel_PD | Structural profile generated | rows = 23 | columns = 5
+2026-08-29 15:11:16,650 | INFO | Basel_PD | Generating statistical profile of the dataset
+2026-08-29 15:11:16,697 | INFO | Basel_PD | Statistical profile complete for 18 numeric columns
+2026-08-29 15:11:16,698 | INFO | Basel_PD | Running categorical profile...
+2026-08-29 15:11:16,706 | INFO | Basel_PD | Categorical profile complete for 5 columns
+2026-08-29 15:11:16,706 | INFO | Basel_PD | Checking duplicates on primary key 'loan_id'...
+2026-08-29 15:11:16,707 | INFO | Basel_PD | No duplicate primary keys found.
+2026-08-29 15:11:16,707 | INFO | Basel_PD | === Full data profiling run complete ===
+2026-08-29 15:11:16,711 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\structural_profile.csv | rows = 23 | columns = 5
+2026-08-29 15:11:16,714 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\statistical_profile.csv | rows = 18 | columns = 8
+2026-08-29 15:11:16,716 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\categorical_profile.csv | rows = 5 | columns = 4
+2026-08-29 15:11:16,718 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\duplicate_report.csv | rows = 1 | columns = 2
+2026-08-29 15:11:16,718 | INFO | Basel_PD | DataQualityChecker initialised | rows=10000 | columns=23
+2026-08-29 15:11:16,718 | INFO | Basel_PD | === Starting full Data Quality assessment ===
+2026-08-29 15:11:16,718 | INFO | Basel_PD | Checking mandatory (non-nullable) columns...
+2026-08-29 15:11:16,719 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'loan_id': 0 violations [CRITICAL]
+2026-08-29 15:11:16,719 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'loan_amount': 0 violations [CRITICAL]
+2026-08-29 15:11:16,719 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'term_months': 0 violations [CRITICAL]
+2026-08-29 15:11:16,720 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'credit_score': 0 violations [CRITICAL]
+2026-08-29 15:11:16,720 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'dti': 0 violations [CRITICAL]
+2026-08-29 15:11:16,720 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'annual_income': 0 violations [CRITICAL]
+2026-08-29 15:11:16,721 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'default': 0 violations [CRITICAL]
+2026-08-29 15:11:16,721 | INFO | Basel_PD | Checking primary key uniqueness on 'loan_id'...
+2026-08-29 15:11:16,722 | INFO | Basel_PD | Rule 'duplicate_primary_key' on 'loan_id': 0 violations [CRITICAL]
+2026-08-29 15:11:16,722 | INFO | Basel_PD | Checking domain bounds against config thresholds...
+2026-08-29 15:11:16,724 | INFO | Basel_PD | Rule 'bound_check' on 'credit_score': 0 violations [HIGH]
+2026-08-29 15:11:16,725 | INFO | Basel_PD | Rule 'bound_check' on 'age': 0 violations [HIGH]
+2026-08-29 15:11:16,726 | INFO | Basel_PD | Rule 'bound_check' on 'dti': 0 violations [HIGH]
+2026-08-29 15:11:16,727 | INFO | Basel_PD | Rule 'bound_check' on 'utilization': 0 violations [HIGH]
+2026-08-29 15:11:16,728 | INFO | Basel_PD | Rule 'bound_check' on 'interest_rate': 0 violations [HIGH]
+2026-08-29 15:11:16,728 | INFO | Basel_PD | Rule 'bound_check' on 'loan_amount': 0 violations [HIGH]
+2026-08-29 15:11:16,730 | INFO | Basel_PD | Rule 'bound_check' on 'term_months': 0 violations [HIGH]
+2026-08-29 15:11:16,731 | INFO | Basel_PD | Rule 'bound_check' on 'employment_length_yrs': 0 violations [HIGH]
+2026-08-29 15:11:16,732 | INFO | Basel_PD | Rule 'bound_check' on 'account_age_years': 0 violations [HIGH]
+2026-08-29 15:11:16,733 | INFO | Basel_PD | Rule 'bound_check' on 'credit_history_length_yrs': 0 violations [HIGH]
+2026-08-29 15:11:16,734 | INFO | Basel_PD | Rule 'bound_check' on 'delinq_2yrs': 0 violations [HIGH]
+2026-08-29 15:11:16,735 | INFO | Basel_PD | Rule 'bound_check' on 'derogatory_public_records': 0 violations [HIGH]
+2026-08-29 15:11:16,735 | INFO | Basel_PD | Rule 'bound_check' on 'inquiries_6m': 0 violations [HIGH]
+2026-08-29 15:11:16,736 | INFO | Basel_PD | Rule 'bound_check' on 'num_open_accounts': 0 violations [HIGH]
+2026-08-29 15:11:16,736 | INFO | Basel_PD | Checking statistical outliers (IQR method)...
+2026-08-29 15:11:16,739 | INFO | Basel_PD | Rule 'statistical_outlier_iqr' on 'loan_id': 0 violations [MEDIUM]
+2026-08-29 15:11:16,741 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'loan_amount': 564/10000 violations (5.6400%) [MEDIUM]
+2026-08-29 15:11:16,743 | INFO | Basel_PD | Rule 'statistical_outlier_iqr' on 'term_months': 0 violations [MEDIUM]
+2026-08-29 15:11:16,745 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'interest_rate': 81/10000 violations (0.8100%) [MEDIUM]
+2026-08-29 15:11:16,747 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'credit_score': 81/10000 violations (0.8100%) [MEDIUM]
+2026-08-29 15:11:16,749 | INFO | Basel_PD | Rule 'statistical_outlier_iqr' on 'dti': 0 violations [MEDIUM]
+2026-08-29 15:11:16,751 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'annual_income': 434/10000 violations (4.3400%) [MEDIUM]
+2026-08-29 15:11:16,753 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'employment_length_yrs': 147/10000 violations (1.4700%) [MEDIUM]
+2026-08-29 15:11:16,756 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'num_open_accounts': 39/10000 violations (0.3900%) [MEDIUM]
+2026-08-29 15:11:16,759 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'inquiries_6m': 605/10000 violations (6.0500%) [MEDIUM]
+2026-08-29 15:11:16,763 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'utilization': 5/10000 violations (0.0500%) [MEDIUM]
+2026-08-29 15:11:16,765 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'credit_history_length_yrs': 31/10000 violations (0.3100%) [MEDIUM]
+2026-08-29 15:11:16,768 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'account_age_years': 30/10000 violations (0.3000%) [MEDIUM]
+2026-08-29 15:11:16,770 | INFO | Basel_PD | Rule 'statistical_outlier_iqr' on 'age': 0 violations [MEDIUM]
+2026-08-29 15:11:16,772 | INFO | Basel_PD | Rule 'statistical_outlier_iqr' on 'has_coapplicant': 0 violations [MEDIUM]
+2026-08-29 15:11:16,774 | INFO | Basel_PD | Checking cross-field logical consistency...
+2026-08-29 15:11:16,775 | WARNING | Basel_PD | Rule 'age_vs_employment_length' on 'age,employment_length_yrs': 206/10000 violations (2.0600%) [HIGH]
+2026-08-29 15:11:16,776 | INFO | Basel_PD | Rule 'credit_history_vs_age' on 'age,credit_history_length_yrs': 0 violations [HIGH]
+2026-08-29 15:11:16,777 | WARNING | Basel_PD | Rule 'account_age_vs_credit_history' on 'account_age_years,credit_history_length_yrs': 1560/10000 violations (15.6000%) [MEDIUM]
+2026-08-29 15:11:16,779 | INFO | Basel_PD | === DQ assessment complete: 40 rules evaluated, 0 CRITICAL breach(es) ===
+2026-08-29 15:11:16,792 | INFO | Basel_PD | Overall DQ gate status: PASS
+2026-08-29 15:11:16,842 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\dq_scorecard.csv | rows = 40 | columns = 6
+2026-08-29 15:11:16,851 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\dq_gate_summary.csv | rows = 1 | columns = 6
+2026-08-29 15:11:16,871 | INFO | Basel_PD | ########## PHASE 8: DATA PROFILING & DQ ASSESSMENT - END ##########
+2026-08-29 15:11:16,871 | INFO | Basel_PD | ########## PHASE 9a: TARGET & UNIVARIATE ANALYSIS - START ##########
+2026-08-29 15:11:16,872 | INFO | Basel_PD | TargetAnalyzer initialized | target = 'default' | rows = '10000'
+2026-08-29 15:11:16,872 | INFO | Basel_PD | Computing target summary
+2026-08-29 15:11:16,872 | INFO | Basel_PD | Target Summary: {'total_records': 10000, 'defaults': 1689, 'non_defaults': 8311, 'event_rate': 0.1689, 'event_rate_pct': 16.89, 'imbalance_ratio': 4.92, 'balance_assessment': 'Moderately_Imbalanced'}
+2026-08-29 15:11:16,873 | INFO | Basel_PD | Computing event rate by segment for 5 columns...
+2026-08-29 15:11:16,884 | INFO | Basel_PD | Segment 'grade' | Spread in event rate across categories: 28.009%
+2026-08-29 15:11:16,889 | INFO | Basel_PD | Segment 'employment_type' | Spread in event rate across categories: 3.487%
+2026-08-29 15:11:16,893 | INFO | Basel_PD | Segment 'home_ownership' | Spread in event rate across categories: 3.500%
+2026-08-29 15:11:16,899 | INFO | Basel_PD | Segment 'purpose' | Spread in event rate across categories: 7.096%
+2026-08-29 15:11:16,904 | INFO | Basel_PD | Segment 'region' | Spread in event rate across categories: 7.300%
+2026-08-29 15:11:16,906 | INFO | Basel_PD | Event rate by segment computed for 5 columns
+2026-08-29 15:11:16,909 | INFO | Basel_PD | Saved DataFrame to outputs\phase09_eda\target_summary.csv | rows = 1 | columns = 7
+2026-08-29 15:11:16,912 | INFO | Basel_PD | Saved DataFrame to outputs\phase09_eda\event_rate_by_segment.csv | rows = 46 | columns = 5
+2026-08-29 15:17:08,939 | INFO | Basel_PD | =========== PIPELINE RUN START ===========
+2026-08-29 15:17:08,945 | INFO | Basel_PD | Configuration loaded from config\config.yaml | sections=['project', 'data', 'logging', 'reports', 'data_quality', 'eda']
+2026-08-29 15:17:08,945 | INFO | Basel_PD | Loading raw data from data\raw\Kotak_Customer_data_Raw.csv
+2026-08-29 15:17:08,978 | INFO | Basel_PD | Raw data loaded | rows=10000 | columns=23
+2026-08-29 15:17:08,978 | INFO | Basel_PD | ########## PHASE 8: DATA PROFILING & DQ ASSESSMENT - START ##########
+2026-08-29 15:17:08,978 | INFO | Basel_PD | DataProfiler initialized | rows = 10000 | columns = 23
+2026-08-29 15:17:08,978 | INFO | Basel_PD | === Starting full data profiling run ===
+2026-08-29 15:17:08,979 | INFO | Basel_PD | Generating structural profile of the dataset
+2026-08-29 15:17:08,994 | INFO | Basel_PD | Structural profile generated | rows = 23 | columns = 5
+2026-08-29 15:17:08,995 | INFO | Basel_PD | Generating statistical profile of the dataset
+2026-08-29 15:17:09,026 | INFO | Basel_PD | Statistical profile complete for 18 numeric columns
+2026-08-29 15:17:09,026 | INFO | Basel_PD | Running categorical profile...
+2026-08-29 15:17:09,033 | INFO | Basel_PD | Categorical profile complete for 5 columns
+2026-08-29 15:17:09,033 | INFO | Basel_PD | Checking duplicates on primary key 'loan_id'...
+2026-08-29 15:17:09,035 | INFO | Basel_PD | No duplicate primary keys found.
+2026-08-29 15:17:09,036 | INFO | Basel_PD | === Full data profiling run complete ===
+2026-08-29 15:17:09,039 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\structural_profile.csv | rows = 23 | columns = 5
+2026-08-29 15:17:09,040 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\statistical_profile.csv | rows = 18 | columns = 8
+2026-08-29 15:17:09,042 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\categorical_profile.csv | rows = 5 | columns = 4
+2026-08-29 15:17:09,044 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\duplicate_report.csv | rows = 1 | columns = 2
+2026-08-29 15:17:09,044 | INFO | Basel_PD | DataQualityChecker initialised | rows=10000 | columns=23
+2026-08-29 15:17:09,045 | INFO | Basel_PD | === Starting full Data Quality assessment ===
+2026-08-29 15:17:09,045 | INFO | Basel_PD | Checking mandatory (non-nullable) columns...
+2026-08-29 15:17:09,046 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'loan_id': 0 violations [CRITICAL]
+2026-08-29 15:17:09,046 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'loan_amount': 0 violations [CRITICAL]
+2026-08-29 15:17:09,047 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'term_months': 0 violations [CRITICAL]
+2026-08-29 15:17:09,047 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'credit_score': 0 violations [CRITICAL]
+2026-08-29 15:17:09,047 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'dti': 0 violations [CRITICAL]
+2026-08-29 15:17:09,048 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'annual_income': 0 violations [CRITICAL]
+2026-08-29 15:17:09,048 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'default': 0 violations [CRITICAL]
+2026-08-29 15:17:09,049 | INFO | Basel_PD | Checking primary key uniqueness on 'loan_id'...
+2026-08-29 15:17:09,049 | INFO | Basel_PD | Rule 'duplicate_primary_key' on 'loan_id': 0 violations [CRITICAL]
+2026-08-29 15:17:09,049 | INFO | Basel_PD | Checking domain bounds against config thresholds...
+2026-08-29 15:17:09,050 | INFO | Basel_PD | Rule 'bound_check' on 'credit_score': 0 violations [HIGH]
+2026-08-29 15:17:09,052 | INFO | Basel_PD | Rule 'bound_check' on 'age': 0 violations [HIGH]
+2026-08-29 15:17:09,053 | INFO | Basel_PD | Rule 'bound_check' on 'dti': 0 violations [HIGH]
+2026-08-29 15:17:09,054 | INFO | Basel_PD | Rule 'bound_check' on 'utilization': 0 violations [HIGH]
+2026-08-29 15:17:09,055 | INFO | Basel_PD | Rule 'bound_check' on 'interest_rate': 0 violations [HIGH]
+2026-08-29 15:17:09,056 | INFO | Basel_PD | Rule 'bound_check' on 'loan_amount': 0 violations [HIGH]
+2026-08-29 15:17:09,057 | INFO | Basel_PD | Rule 'bound_check' on 'term_months': 0 violations [HIGH]
+2026-08-29 15:17:09,058 | INFO | Basel_PD | Rule 'bound_check' on 'employment_length_yrs': 0 violations [HIGH]
+2026-08-29 15:17:09,059 | INFO | Basel_PD | Rule 'bound_check' on 'account_age_years': 0 violations [HIGH]
+2026-08-29 15:17:09,060 | INFO | Basel_PD | Rule 'bound_check' on 'credit_history_length_yrs': 0 violations [HIGH]
+2026-08-29 15:17:09,097 | INFO | Basel_PD | Rule 'bound_check' on 'delinq_2yrs': 0 violations [HIGH]
+2026-08-29 15:17:09,108 | INFO | Basel_PD | Rule 'bound_check' on 'derogatory_public_records': 0 violations [HIGH]
+2026-08-29 15:17:09,110 | INFO | Basel_PD | Rule 'bound_check' on 'inquiries_6m': 0 violations [HIGH]
+2026-08-29 15:17:09,111 | INFO | Basel_PD | Rule 'bound_check' on 'num_open_accounts': 0 violations [HIGH]
+2026-08-29 15:17:09,111 | INFO | Basel_PD | Checking statistical outliers (IQR method)...
+2026-08-29 15:17:09,113 | INFO | Basel_PD | Rule 'statistical_outlier_iqr' on 'loan_id': 0 violations [MEDIUM]
+2026-08-29 15:17:09,116 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'loan_amount': 564/10000 violations (5.6400%) [MEDIUM]
+2026-08-29 15:17:09,119 | INFO | Basel_PD | Rule 'statistical_outlier_iqr' on 'term_months': 0 violations [MEDIUM]
+2026-08-29 15:17:09,122 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'interest_rate': 81/10000 violations (0.8100%) [MEDIUM]
+2026-08-29 15:17:09,132 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'credit_score': 81/10000 violations (0.8100%) [MEDIUM]
+2026-08-29 15:17:09,134 | INFO | Basel_PD | Rule 'statistical_outlier_iqr' on 'dti': 0 violations [MEDIUM]
+2026-08-29 15:17:09,137 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'annual_income': 434/10000 violations (4.3400%) [MEDIUM]
+2026-08-29 15:17:09,139 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'employment_length_yrs': 147/10000 violations (1.4700%) [MEDIUM]
+2026-08-29 15:17:09,142 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'num_open_accounts': 39/10000 violations (0.3900%) [MEDIUM]
+2026-08-29 15:17:09,144 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'inquiries_6m': 605/10000 violations (6.0500%) [MEDIUM]
+2026-08-29 15:17:09,149 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'utilization': 5/10000 violations (0.0500%) [MEDIUM]
+2026-08-29 15:17:09,151 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'credit_history_length_yrs': 31/10000 violations (0.3100%) [MEDIUM]
+2026-08-29 15:17:09,153 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'account_age_years': 30/10000 violations (0.3000%) [MEDIUM]
+2026-08-29 15:17:09,155 | INFO | Basel_PD | Rule 'statistical_outlier_iqr' on 'age': 0 violations [MEDIUM]
+2026-08-29 15:17:09,157 | INFO | Basel_PD | Rule 'statistical_outlier_iqr' on 'has_coapplicant': 0 violations [MEDIUM]
+2026-08-29 15:17:09,159 | INFO | Basel_PD | Checking cross-field logical consistency...
+2026-08-29 15:17:09,160 | WARNING | Basel_PD | Rule 'age_vs_employment_length' on 'age,employment_length_yrs': 206/10000 violations (2.0600%) [HIGH]
+2026-08-29 15:17:09,160 | INFO | Basel_PD | Rule 'credit_history_vs_age' on 'age,credit_history_length_yrs': 0 violations [HIGH]
+2026-08-29 15:17:09,161 | WARNING | Basel_PD | Rule 'account_age_vs_credit_history' on 'account_age_years,credit_history_length_yrs': 1560/10000 violations (15.6000%) [MEDIUM]
+2026-08-29 15:17:09,162 | INFO | Basel_PD | === DQ assessment complete: 40 rules evaluated, 0 CRITICAL breach(es) ===
+2026-08-29 15:17:09,164 | INFO | Basel_PD | Overall DQ gate status: PASS
+2026-08-29 15:17:09,166 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\dq_scorecard.csv | rows = 40 | columns = 6
+2026-08-29 15:17:09,169 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\dq_gate_summary.csv | rows = 1 | columns = 6
+2026-08-29 15:17:09,178 | INFO | Basel_PD | ########## PHASE 8: DATA PROFILING & DQ ASSESSMENT - END ##########
+2026-08-29 15:17:09,178 | INFO | Basel_PD | ########## PHASE 9a: TARGET & UNIVARIATE ANALYSIS - START ##########
+2026-08-29 15:17:09,178 | INFO | Basel_PD | TargetAnalyzer initialized | target = 'default' | rows = '10000'
+2026-08-29 15:17:09,179 | INFO | Basel_PD | Computing target summary
+2026-08-29 15:17:09,179 | INFO | Basel_PD | Target Summary: {'total_records': 10000, 'defaults': 1689, 'non_defaults': 8311, 'event_rate': 0.1689, 'event_rate_pct': 16.89, 'imbalance_ratio': 4.92, 'balance_assessment': 'Moderately_Imbalanced'}
+2026-08-29 15:17:09,180 | INFO | Basel_PD | Computing event rate by segment for 5 columns...
+2026-08-29 15:17:09,183 | INFO | Basel_PD | Segment 'grade' | Spread in event rate across categories: 28.009%
+2026-08-29 15:17:09,186 | INFO | Basel_PD | Segment 'employment_type' | Spread in event rate across categories: 3.487%
+2026-08-29 15:17:09,191 | INFO | Basel_PD | Segment 'home_ownership' | Spread in event rate across categories: 3.500%
+2026-08-29 15:17:09,196 | INFO | Basel_PD | Segment 'purpose' | Spread in event rate across categories: 7.096%
+2026-08-29 15:17:09,202 | INFO | Basel_PD | Segment 'region' | Spread in event rate across categories: 7.300%
+2026-08-29 15:17:09,203 | INFO | Basel_PD | Event rate by segment computed for 5 columns
+2026-08-29 15:17:09,207 | INFO | Basel_PD | Saved DataFrame to outputs\phase09_eda\target_summary.csv | rows = 1 | columns = 7
+2026-08-29 15:17:09,209 | INFO | Basel_PD | Saved DataFrame to outputs\phase09_eda\event_rate_by_segment.csv | rows = 46 | columns = 5
+2026-08-29 15:17:09,209 | INFO | Basel_PD | UnivariateAnalyzer initialised | rows=10000 | excluding=['loan_id', 'default']
+2026-08-29 15:18:32,092 | INFO | Basel_PD | =========== PIPELINE RUN START ===========
+2026-08-29 15:18:32,097 | INFO | Basel_PD | Configuration loaded from config\config.yaml | sections=['project', 'data', 'logging', 'reports', 'data_quality', 'eda']
+2026-08-29 15:18:32,098 | INFO | Basel_PD | Loading raw data from data\raw\Kotak_Customer_data_Raw.csv
+2026-08-29 15:18:32,131 | INFO | Basel_PD | Raw data loaded | rows=10000 | columns=23
+2026-08-29 15:18:32,132 | INFO | Basel_PD | ########## PHASE 8: DATA PROFILING & DQ ASSESSMENT - START ##########
+2026-08-29 15:18:32,132 | INFO | Basel_PD | DataProfiler initialized | rows = 10000 | columns = 23
+2026-08-29 15:18:32,132 | INFO | Basel_PD | === Starting full data profiling run ===
+2026-08-29 15:18:32,132 | INFO | Basel_PD | Generating structural profile of the dataset
+2026-08-29 15:18:32,149 | INFO | Basel_PD | Structural profile generated | rows = 23 | columns = 5
+2026-08-29 15:18:32,149 | INFO | Basel_PD | Generating statistical profile of the dataset
+2026-08-29 15:18:32,184 | INFO | Basel_PD | Statistical profile complete for 18 numeric columns
+2026-08-29 15:18:32,184 | INFO | Basel_PD | Running categorical profile...
+2026-08-29 15:18:32,191 | INFO | Basel_PD | Categorical profile complete for 5 columns
+2026-08-29 15:18:32,191 | INFO | Basel_PD | Checking duplicates on primary key 'loan_id'...
+2026-08-29 15:18:32,192 | INFO | Basel_PD | No duplicate primary keys found.
+2026-08-29 15:18:32,192 | INFO | Basel_PD | === Full data profiling run complete ===
+2026-08-29 15:18:32,195 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\structural_profile.csv | rows = 23 | columns = 5
+2026-08-29 15:18:32,197 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\statistical_profile.csv | rows = 18 | columns = 8
+2026-08-29 15:18:32,200 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\categorical_profile.csv | rows = 5 | columns = 4
+2026-08-29 15:18:32,202 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\duplicate_report.csv | rows = 1 | columns = 2
+2026-08-29 15:18:32,202 | INFO | Basel_PD | DataQualityChecker initialised | rows=10000 | columns=23
+2026-08-29 15:18:32,203 | INFO | Basel_PD | === Starting full Data Quality assessment ===
+2026-08-29 15:18:32,203 | INFO | Basel_PD | Checking mandatory (non-nullable) columns...
+2026-08-29 15:18:32,203 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'loan_id': 0 violations [CRITICAL]
+2026-08-29 15:18:32,203 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'loan_amount': 0 violations [CRITICAL]
+2026-08-29 15:18:32,204 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'term_months': 0 violations [CRITICAL]
+2026-08-29 15:18:32,204 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'credit_score': 0 violations [CRITICAL]
+2026-08-29 15:18:32,205 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'dti': 0 violations [CRITICAL]
+2026-08-29 15:18:32,205 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'annual_income': 0 violations [CRITICAL]
+2026-08-29 15:18:32,205 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'default': 0 violations [CRITICAL]
+2026-08-29 15:18:32,205 | INFO | Basel_PD | Checking primary key uniqueness on 'loan_id'...
+2026-08-29 15:18:32,206 | INFO | Basel_PD | Rule 'duplicate_primary_key' on 'loan_id': 0 violations [CRITICAL]
+2026-08-29 15:18:32,207 | INFO | Basel_PD | Checking domain bounds against config thresholds...
+2026-08-29 15:18:32,208 | INFO | Basel_PD | Rule 'bound_check' on 'credit_score': 0 violations [HIGH]
+2026-08-29 15:18:32,209 | INFO | Basel_PD | Rule 'bound_check' on 'age': 0 violations [HIGH]
+2026-08-29 15:18:32,210 | INFO | Basel_PD | Rule 'bound_check' on 'dti': 0 violations [HIGH]
+2026-08-29 15:18:32,211 | INFO | Basel_PD | Rule 'bound_check' on 'utilization': 0 violations [HIGH]
+2026-08-29 15:18:32,212 | INFO | Basel_PD | Rule 'bound_check' on 'interest_rate': 0 violations [HIGH]
+2026-08-29 15:18:32,213 | INFO | Basel_PD | Rule 'bound_check' on 'loan_amount': 0 violations [HIGH]
+2026-08-29 15:18:32,213 | INFO | Basel_PD | Rule 'bound_check' on 'term_months': 0 violations [HIGH]
+2026-08-29 15:18:32,214 | INFO | Basel_PD | Rule 'bound_check' on 'employment_length_yrs': 0 violations [HIGH]
+2026-08-29 15:18:32,217 | INFO | Basel_PD | Rule 'bound_check' on 'account_age_years': 0 violations [HIGH]
+2026-08-29 15:18:32,218 | INFO | Basel_PD | Rule 'bound_check' on 'credit_history_length_yrs': 0 violations [HIGH]
+2026-08-29 15:18:32,219 | INFO | Basel_PD | Rule 'bound_check' on 'delinq_2yrs': 0 violations [HIGH]
+2026-08-29 15:18:32,220 | INFO | Basel_PD | Rule 'bound_check' on 'derogatory_public_records': 0 violations [HIGH]
+2026-08-29 15:18:32,220 | INFO | Basel_PD | Rule 'bound_check' on 'inquiries_6m': 0 violations [HIGH]
+2026-08-29 15:18:32,221 | INFO | Basel_PD | Rule 'bound_check' on 'num_open_accounts': 0 violations [HIGH]
+2026-08-29 15:18:32,221 | INFO | Basel_PD | Checking statistical outliers (IQR method)...
+2026-08-29 15:18:32,224 | INFO | Basel_PD | Rule 'statistical_outlier_iqr' on 'loan_id': 0 violations [MEDIUM]
+2026-08-29 15:18:32,226 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'loan_amount': 564/10000 violations (5.6400%) [MEDIUM]
+2026-08-29 15:18:32,229 | INFO | Basel_PD | Rule 'statistical_outlier_iqr' on 'term_months': 0 violations [MEDIUM]
+2026-08-29 15:18:32,230 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'interest_rate': 81/10000 violations (0.8100%) [MEDIUM]
+2026-08-29 15:18:32,232 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'credit_score': 81/10000 violations (0.8100%) [MEDIUM]
+2026-08-29 15:18:32,235 | INFO | Basel_PD | Rule 'statistical_outlier_iqr' on 'dti': 0 violations [MEDIUM]
+2026-08-29 15:18:32,236 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'annual_income': 434/10000 violations (4.3400%) [MEDIUM]
+2026-08-29 15:18:32,238 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'employment_length_yrs': 147/10000 violations (1.4700%) [MEDIUM]
+2026-08-29 15:18:32,240 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'num_open_accounts': 39/10000 violations (0.3900%) [MEDIUM]
+2026-08-29 15:18:32,242 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'inquiries_6m': 605/10000 violations (6.0500%) [MEDIUM]
+2026-08-29 15:18:32,245 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'utilization': 5/10000 violations (0.0500%) [MEDIUM]
+2026-08-29 15:18:32,248 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'credit_history_length_yrs': 31/10000 violations (0.3100%) [MEDIUM]
+2026-08-29 15:18:32,251 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'account_age_years': 30/10000 violations (0.3000%) [MEDIUM]
+2026-08-29 15:18:32,253 | INFO | Basel_PD | Rule 'statistical_outlier_iqr' on 'age': 0 violations [MEDIUM]
+2026-08-29 15:18:32,256 | INFO | Basel_PD | Rule 'statistical_outlier_iqr' on 'has_coapplicant': 0 violations [MEDIUM]
+2026-08-29 15:18:32,259 | INFO | Basel_PD | Checking cross-field logical consistency...
+2026-08-29 15:18:32,259 | WARNING | Basel_PD | Rule 'age_vs_employment_length' on 'age,employment_length_yrs': 206/10000 violations (2.0600%) [HIGH]
+2026-08-29 15:18:32,260 | INFO | Basel_PD | Rule 'credit_history_vs_age' on 'age,credit_history_length_yrs': 0 violations [HIGH]
+2026-08-29 15:18:32,261 | WARNING | Basel_PD | Rule 'account_age_vs_credit_history' on 'account_age_years,credit_history_length_yrs': 1560/10000 violations (15.6000%) [MEDIUM]
+2026-08-29 15:18:32,262 | INFO | Basel_PD | === DQ assessment complete: 40 rules evaluated, 0 CRITICAL breach(es) ===
+2026-08-29 15:18:32,264 | INFO | Basel_PD | Overall DQ gate status: PASS
+2026-08-29 15:18:32,266 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\dq_scorecard.csv | rows = 40 | columns = 6
+2026-08-29 15:18:32,269 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\dq_gate_summary.csv | rows = 1 | columns = 6
+2026-08-29 15:18:32,276 | INFO | Basel_PD | ########## PHASE 8: DATA PROFILING & DQ ASSESSMENT - END ##########
+2026-08-29 15:18:32,276 | INFO | Basel_PD | ########## PHASE 9a: TARGET & UNIVARIATE ANALYSIS - START ##########
+2026-08-29 15:18:32,276 | INFO | Basel_PD | TargetAnalyzer initialized | target = 'default' | rows = '10000'
+2026-08-29 15:18:32,277 | INFO | Basel_PD | Computing target summary
+2026-08-29 15:18:32,277 | INFO | Basel_PD | Target Summary: {'total_records': 10000, 'defaults': 1689, 'non_defaults': 8311, 'event_rate': 0.1689, 'event_rate_pct': 16.89, 'imbalance_ratio': 4.92, 'balance_assessment': 'Moderately_Imbalanced'}
+2026-08-29 15:18:32,278 | INFO | Basel_PD | Computing event rate by segment for 5 columns...
+2026-08-29 15:18:32,281 | INFO | Basel_PD | Segment 'grade' | Spread in event rate across categories: 28.009%
+2026-08-29 15:18:32,285 | INFO | Basel_PD | Segment 'employment_type' | Spread in event rate across categories: 3.487%
+2026-08-29 15:18:32,288 | INFO | Basel_PD | Segment 'home_ownership' | Spread in event rate across categories: 3.500%
+2026-08-29 15:18:32,291 | INFO | Basel_PD | Segment 'purpose' | Spread in event rate across categories: 7.096%
+2026-08-29 15:18:32,296 | INFO | Basel_PD | Segment 'region' | Spread in event rate across categories: 7.300%
+2026-08-29 15:18:32,296 | INFO | Basel_PD | Event rate by segment computed for 5 columns
+2026-08-29 15:18:32,299 | INFO | Basel_PD | Saved DataFrame to outputs\phase09_eda\target_summary.csv | rows = 1 | columns = 7
+2026-08-29 15:18:32,301 | INFO | Basel_PD | Saved DataFrame to outputs\phase09_eda\event_rate_by_segment.csv | rows = 46 | columns = 5
+2026-08-29 15:18:32,301 | INFO | Basel_PD | UnivariateAnalyzer initialised | rows=10000 | excluding=['loan_id', 'default']
+2026-08-29 15:18:32,301 | INFO | Basel_PD | Running univariate diagnostics on numeric columns...
+2026-08-29 15:19:53,951 | INFO | Basel_PD | =========== PIPELINE RUN START ===========
+2026-08-29 15:19:53,957 | INFO | Basel_PD | Configuration loaded from config\config.yaml | sections=['project', 'data', 'logging', 'reports', 'data_quality', 'eda']
+2026-08-29 15:19:53,957 | INFO | Basel_PD | Loading raw data from data\raw\Kotak_Customer_data_Raw.csv
+2026-08-29 15:19:53,990 | INFO | Basel_PD | Raw data loaded | rows=10000 | columns=23
+2026-08-29 15:19:53,991 | INFO | Basel_PD | ########## PHASE 8: DATA PROFILING & DQ ASSESSMENT - START ##########
+2026-08-29 15:19:53,991 | INFO | Basel_PD | DataProfiler initialized | rows = 10000 | columns = 23
+2026-08-29 15:19:53,991 | INFO | Basel_PD | === Starting full data profiling run ===
+2026-08-29 15:19:53,991 | INFO | Basel_PD | Generating structural profile of the dataset
+2026-08-29 15:19:54,007 | INFO | Basel_PD | Structural profile generated | rows = 23 | columns = 5
+2026-08-29 15:19:54,007 | INFO | Basel_PD | Generating statistical profile of the dataset
+2026-08-29 15:19:54,041 | INFO | Basel_PD | Statistical profile complete for 18 numeric columns
+2026-08-29 15:19:54,042 | INFO | Basel_PD | Running categorical profile...
+2026-08-29 15:19:54,048 | INFO | Basel_PD | Categorical profile complete for 5 columns
+2026-08-29 15:19:54,048 | INFO | Basel_PD | Checking duplicates on primary key 'loan_id'...
+2026-08-29 15:19:54,050 | INFO | Basel_PD | No duplicate primary keys found.
+2026-08-29 15:19:54,050 | INFO | Basel_PD | === Full data profiling run complete ===
+2026-08-29 15:19:54,053 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\structural_profile.csv | rows = 23 | columns = 5
+2026-08-29 15:19:54,054 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\statistical_profile.csv | rows = 18 | columns = 8
+2026-08-29 15:19:54,056 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\categorical_profile.csv | rows = 5 | columns = 4
+2026-08-29 15:19:54,058 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\duplicate_report.csv | rows = 1 | columns = 2
+2026-08-29 15:19:54,059 | INFO | Basel_PD | DataQualityChecker initialised | rows=10000 | columns=23
+2026-08-29 15:19:54,059 | INFO | Basel_PD | === Starting full Data Quality assessment ===
+2026-08-29 15:19:54,059 | INFO | Basel_PD | Checking mandatory (non-nullable) columns...
+2026-08-29 15:19:54,059 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'loan_id': 0 violations [CRITICAL]
+2026-08-29 15:19:54,060 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'loan_amount': 0 violations [CRITICAL]
+2026-08-29 15:19:54,060 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'term_months': 0 violations [CRITICAL]
+2026-08-29 15:19:54,061 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'credit_score': 0 violations [CRITICAL]
+2026-08-29 15:19:54,061 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'dti': 0 violations [CRITICAL]
+2026-08-29 15:19:54,061 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'annual_income': 0 violations [CRITICAL]
+2026-08-29 15:19:54,062 | INFO | Basel_PD | Rule 'mandatory_column_not_null' on 'default': 0 violations [CRITICAL]
+2026-08-29 15:19:54,062 | INFO | Basel_PD | Checking primary key uniqueness on 'loan_id'...
+2026-08-29 15:19:54,062 | INFO | Basel_PD | Rule 'duplicate_primary_key' on 'loan_id': 0 violations [CRITICAL]
+2026-08-29 15:19:54,062 | INFO | Basel_PD | Checking domain bounds against config thresholds...
+2026-08-29 15:19:54,064 | INFO | Basel_PD | Rule 'bound_check' on 'credit_score': 0 violations [HIGH]
+2026-08-29 15:19:54,066 | INFO | Basel_PD | Rule 'bound_check' on 'age': 0 violations [HIGH]
+2026-08-29 15:19:54,068 | INFO | Basel_PD | Rule 'bound_check' on 'dti': 0 violations [HIGH]
+2026-08-29 15:19:54,069 | INFO | Basel_PD | Rule 'bound_check' on 'utilization': 0 violations [HIGH]
+2026-08-29 15:19:54,070 | INFO | Basel_PD | Rule 'bound_check' on 'interest_rate': 0 violations [HIGH]
+2026-08-29 15:19:54,070 | INFO | Basel_PD | Rule 'bound_check' on 'loan_amount': 0 violations [HIGH]
+2026-08-29 15:19:54,071 | INFO | Basel_PD | Rule 'bound_check' on 'term_months': 0 violations [HIGH]
+2026-08-29 15:19:54,072 | INFO | Basel_PD | Rule 'bound_check' on 'employment_length_yrs': 0 violations [HIGH]
+2026-08-29 15:19:54,073 | INFO | Basel_PD | Rule 'bound_check' on 'account_age_years': 0 violations [HIGH]
+2026-08-29 15:19:54,074 | INFO | Basel_PD | Rule 'bound_check' on 'credit_history_length_yrs': 0 violations [HIGH]
+2026-08-29 15:19:54,075 | INFO | Basel_PD | Rule 'bound_check' on 'delinq_2yrs': 0 violations [HIGH]
+2026-08-29 15:19:54,076 | INFO | Basel_PD | Rule 'bound_check' on 'derogatory_public_records': 0 violations [HIGH]
+2026-08-29 15:19:54,076 | INFO | Basel_PD | Rule 'bound_check' on 'inquiries_6m': 0 violations [HIGH]
+2026-08-29 15:19:54,077 | INFO | Basel_PD | Rule 'bound_check' on 'num_open_accounts': 0 violations [HIGH]
+2026-08-29 15:19:54,077 | INFO | Basel_PD | Checking statistical outliers (IQR method)...
+2026-08-29 15:19:54,080 | INFO | Basel_PD | Rule 'statistical_outlier_iqr' on 'loan_id': 0 violations [MEDIUM]
+2026-08-29 15:19:54,083 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'loan_amount': 564/10000 violations (5.6400%) [MEDIUM]
+2026-08-29 15:19:54,085 | INFO | Basel_PD | Rule 'statistical_outlier_iqr' on 'term_months': 0 violations [MEDIUM]
+2026-08-29 15:19:54,088 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'interest_rate': 81/10000 violations (0.8100%) [MEDIUM]
+2026-08-29 15:19:54,090 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'credit_score': 81/10000 violations (0.8100%) [MEDIUM]
+2026-08-29 15:19:54,092 | INFO | Basel_PD | Rule 'statistical_outlier_iqr' on 'dti': 0 violations [MEDIUM]
+2026-08-29 15:19:54,094 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'annual_income': 434/10000 violations (4.3400%) [MEDIUM]
+2026-08-29 15:19:54,096 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'employment_length_yrs': 147/10000 violations (1.4700%) [MEDIUM]
+2026-08-29 15:19:54,099 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'num_open_accounts': 39/10000 violations (0.3900%) [MEDIUM]
+2026-08-29 15:19:54,100 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'inquiries_6m': 605/10000 violations (6.0500%) [MEDIUM]
+2026-08-29 15:19:54,104 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'utilization': 5/10000 violations (0.0500%) [MEDIUM]
+2026-08-29 15:19:54,106 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'credit_history_length_yrs': 31/10000 violations (0.3100%) [MEDIUM]
+2026-08-29 15:19:54,109 | WARNING | Basel_PD | Rule 'statistical_outlier_iqr' on 'account_age_years': 30/10000 violations (0.3000%) [MEDIUM]
+2026-08-29 15:19:54,111 | INFO | Basel_PD | Rule 'statistical_outlier_iqr' on 'age': 0 violations [MEDIUM]
+2026-08-29 15:19:54,113 | INFO | Basel_PD | Rule 'statistical_outlier_iqr' on 'has_coapplicant': 0 violations [MEDIUM]
+2026-08-29 15:19:54,115 | INFO | Basel_PD | Checking cross-field logical consistency...
+2026-08-29 15:19:54,115 | WARNING | Basel_PD | Rule 'age_vs_employment_length' on 'age,employment_length_yrs': 206/10000 violations (2.0600%) [HIGH]
+2026-08-29 15:19:54,116 | INFO | Basel_PD | Rule 'credit_history_vs_age' on 'age,credit_history_length_yrs': 0 violations [HIGH]
+2026-08-29 15:19:54,116 | WARNING | Basel_PD | Rule 'account_age_vs_credit_history' on 'account_age_years,credit_history_length_yrs': 1560/10000 violations (15.6000%) [MEDIUM]
+2026-08-29 15:19:54,117 | INFO | Basel_PD | === DQ assessment complete: 40 rules evaluated, 0 CRITICAL breach(es) ===
+2026-08-29 15:19:54,118 | INFO | Basel_PD | Overall DQ gate status: PASS
+2026-08-29 15:19:54,121 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\dq_scorecard.csv | rows = 40 | columns = 6
+2026-08-29 15:19:54,124 | INFO | Basel_PD | Saved DataFrame to outputs\phase08_profiling\dq_gate_summary.csv | rows = 1 | columns = 6
+2026-08-29 15:19:54,132 | INFO | Basel_PD | ########## PHASE 8: DATA PROFILING & DQ ASSESSMENT - END ##########
+2026-08-29 15:19:54,132 | INFO | Basel_PD | ########## PHASE 9a: TARGET & UNIVARIATE ANALYSIS - START ##########
+2026-08-29 15:19:54,133 | INFO | Basel_PD | TargetAnalyzer initialized | target = 'default' | rows = '10000'
+2026-08-29 15:19:54,133 | INFO | Basel_PD | Computing target summary
+2026-08-29 15:19:54,134 | INFO | Basel_PD | Target Summary: {'total_records': 10000, 'defaults': 1689, 'non_defaults': 8311, 'event_rate': 0.1689, 'event_rate_pct': 16.89, 'imbalance_ratio': 4.92, 'balance_assessment': 'Moderately_Imbalanced'}
+2026-08-29 15:19:54,134 | INFO | Basel_PD | Computing event rate by segment for 5 columns...
+2026-08-29 15:19:54,138 | INFO | Basel_PD | Segment 'grade' | Spread in event rate across categories: 28.009%
+2026-08-29 15:19:54,142 | INFO | Basel_PD | Segment 'employment_type' | Spread in event rate across categories: 3.487%
+2026-08-29 15:19:54,145 | INFO | Basel_PD | Segment 'home_ownership' | Spread in event rate across categories: 3.500%
+2026-08-29 15:19:54,149 | INFO | Basel_PD | Segment 'purpose' | Spread in event rate across categories: 7.096%
+2026-08-29 15:19:54,153 | INFO | Basel_PD | Segment 'region' | Spread in event rate across categories: 7.300%
+2026-08-29 15:19:54,154 | INFO | Basel_PD | Event rate by segment computed for 5 columns
+2026-08-29 15:19:54,156 | INFO | Basel_PD | Saved DataFrame to outputs\phase09_eda\target_summary.csv | rows = 1 | columns = 7
+2026-08-29 15:19:54,159 | INFO | Basel_PD | Saved DataFrame to outputs\phase09_eda\event_rate_by_segment.csv | rows = 46 | columns = 5
+2026-08-29 15:19:54,159 | INFO | Basel_PD | UnivariateAnalyzer initialised | rows=10000 | excluding=['loan_id', 'default']
+2026-08-29 15:19:54,160 | INFO | Basel_PD | Running univariate diagnostics on numeric columns...
+2026-08-29 15:19:54,164 | INFO | Basel_PD | Column 'term_months' with skew_class 'Moderately_Skewed' flagged for review: Discrete - consider as categorical
+2026-08-29 15:19:54,176 | INFO | Basel_PD | Column 'inquiries_6m' with skew_class 'Highly_Skewed' flagged for review: Discrete - consider as categorical
+2026-08-29 15:19:54,179 | INFO | Basel_PD | Column 'delinq_2yrs' with skew_class 'Highly_Skewed' flagged for review: Discrete - consider as categorical
+2026-08-29 15:19:54,181 | INFO | Basel_PD | Column 'derogatory_public_records' with skew_class 'Highly_Skewed' flagged for review: Drop_Candidate - low_variance
+2026-08-29 15:19:54,189 | INFO | Basel_PD | Column 'has_coapplicant' with skew_class 'Moderately_Skewed' flagged for review: Discrete - consider as categorical
+2026-08-29 15:19:54,189 | INFO | Basel_PD | Univariate diagnostics completed | 16 numeric columns analyzed
+2026-08-29 15:19:54,190 | INFO | Basel_PD | Running univariate diagnostics on categorical columns...
+2026-08-29 15:19:54,202 | INFO | Basel_PD |   'region': 28 categories, 28 rare -> GROUP_high_cardinality
+2026-08-29 15:19:54,203 | INFO | Basel_PD | Categorical univariate diagnostics complete | 5 variables
+2026-08-29 15:19:54,205 | INFO | Basel_PD | Saved DataFrame to outputs\phase09_eda\univariate_numeric.csv | rows = 16 | columns = 9
+2026-08-29 15:19:54,206 | INFO | Basel_PD | Saved DataFrame to outputs\phase09_eda\univariate_categorical.csv | rows = 5 | columns = 6
+2026-08-29 15:19:54,212 | INFO | Basel_PD | ########## PHASE 9a: TARGET & UNIVARIATE ANALYSIS - END ##########
+2026-08-29 15:19:54,212 | INFO | Basel_PD | =========== PIPELINE RUN COMPLETE ===========

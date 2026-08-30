@@ -73,6 +73,22 @@ class DataQualityChecker:
             n_missing = int(self.df[col].isna().sum())
             self._record_rule("mandatory_column_not_null", col, self.n, n_missing, "CRITICAL")
 
+    def check_duplicates(self, primary_key: str):
+        """CRITICAL: the primary key must be unique.
+
+        Duplicate keys would double-count borrowers in the observed default
+        rate and, downstream, in RWA — so this fails the gate outright.
+        """
+        log.info("Checking primary key uniqueness on '%s'...", primary_key)
+
+        if primary_key not in self.df.columns:
+            log.error("Primary key column '%s' not found in dataset.", primary_key)
+            self._record_rule("primary_key_present", primary_key, self.n, self.n, "CRITICAL")
+            return
+
+        n_duplicates = int(self.df.duplicated(subset=[primary_key], keep=False).sum())
+        self._record_rule("duplicate_primary_key", primary_key, self.n, n_duplicates, "CRITICAL")
+
     def check_bounds(self):
         """HIGH: domain bound checks (min/max or allowed-set) from config."""
         log.info("Checking domain bounds against config thresholds...")
@@ -143,11 +159,13 @@ class DataQualityChecker:
                 self.n, int(mask.sum()), "MEDIUM",
             )
 
-    def run_full_dq_assessment(self) -> pd.DataFrame:
+    def run_full_dq_assessment(self, primary_key: str) -> pd.DataFrame:
         """Runs every check and returns the combined DQ scorecard."""
         log.info("=== Starting full Data Quality assessment ===")
         self._rule_results = []
+
         self.check_mandatory_columns()
+        self.check_duplicates(primary_key)          # <-- new line
         self.check_bounds()
         self.check_outliers_iqr()
         self.check_logical_consistency()

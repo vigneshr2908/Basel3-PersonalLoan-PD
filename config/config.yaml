@@ -17,6 +17,7 @@ logging:
 reports:
   output_directory: outputs/reports
   phase08_directory: outputs/phase08_profiling
+  phase09_directory: outputs/phase09_eda
 
 data_quality:
   bounds:
@@ -34,7 +35,7 @@ data_quality:
     derogatory_public_records: {min: 0}
     inquiries_6m: {min: 0}
     num_open_accounts: {min: 0}
-  mandatory_columns:
+  mandatory_columns: 
     - loan_id
     - loan_amount
     - term_months
@@ -43,3 +44,15 @@ data_quality:
     - annual_income
     - default
   outlier_iqr_multiplier: 1.5
+
+eda:
+  skew_thresholds:
+    moderate: 0.5           # |Skewness| > 0.5 -> Moderately skewed
+    high: 1.0               # |Skewness| > 1.0 -> Highly skewed
+
+  zero_inflation_threshold : 0.30       # > 30% zeroes -> flag for special binning
+  near_constant_threshold : 0.95        # One value holds > 95% of rows -> low signal, consider dropping
+  low_cardinality_threshold : 10        # <= 10 unique values -> treat as discrete / categorical
+  rare_category_threshold: 0.05
+  high_cardinality_threshold: 20
+    
