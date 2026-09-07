@@ -14,6 +14,7 @@ from src.ingestion.data_loader import load_dataset
 from src.eda.target_analysis import TargetAnalyzer
 from src.eda.univariate_analysis import UnivariateAnalyzer
 from src.utils.io_utils import save_dataframe, save_dict_as_csv, load_raw_data
+from src.eda.bivariate_analysis import BivariateAnalyzer
 
 log = setup_logger()
 
@@ -89,3 +90,58 @@ def run_phase09a(cfg: dict, df: pd.DataFrame = None) -> dict:
         "categorical_diagnostics": categorical_diagnostics,
     }
 
+def _print_summary_9b(variable_summary, output_dir):
+    """Console summary of sub-phase 9b."""
+    strong = variable_summary[variable_summary["iv_class"].isin(
+        ["STRONG", "SUSPICIOUSLY_STRONG"])]
+    unpredictive = variable_summary[variable_summary["iv_class"] == "UNPREDICTIVE"]
+
+    # A bin holding under 1% of the portfolio produces unstable WOE and
+    # must be regrouped before Phase 12.
+    thin_bins = variable_summary[variable_summary["min_bin_pct"] < 1.0]
+
+    print("\n" + "=" * 88)
+    print("PHASE 9b SUMMARY - BIVARIATE ANALYSIS")
+    print("=" * 88)
+    print(f"Variables analysed      : {len(variable_summary)}")
+    print(f"  STRONG (IV >= 0.30)   : {len(strong)}")
+    print(f"  UNPREDICTIVE (IV<0.02): {len(unpredictive)}")
+    print(f"  With thin bins (<1%)  : {len(thin_bins)}")
+    print(f"Artefacts written to    : {output_dir}/")
+    print("=" * 88)
+
+    print("\nTOP 8 PREDICTORS BY INFORMATION VALUE")
+    print("-" * 88)
+    print(variable_summary.head(8)[
+        ["variable", "type", "n_bins", "iv", "iv_class",
+         "monotonicity", "event_rate_spread_pp"]
+    ].to_string(index=False))
+
+    if not thin_bins.empty:
+        print("\nBINNING ISSUES - regroup before Phase 12")
+        print("-" * 88)
+        print(thin_bins[["variable", "n_bins", "min_bin_pct", "iv"]].to_string(index=False))
+    print()
+
+def run_phase09b(cfg: dict, df: pd.DataFrame = None) -> dict:
+    """Execute sub-phase 9b: bivariate analysis against the target."""
+    log.info("########## PHASE 9b: BIVARIATE ANALYSIS - START ##########")
+    if df is None:
+        df = load_raw_data(cfg)
+
+    target = cfg["dataset"]["target"]
+    primary_key = cfg["dataset"]["primary_key"]
+    output_dir = cfg["reports"]["phase09_directory"]
+
+    # The primary key is excluded; the target is excluded inside the class,
+    # since a variable cannot be analysed against itself.
+    analyzer = BivariateAnalyzer(df, target=target, eda_config=cfg["eda"],
+                                 exclude_cols=[primary_key])
+    bin_detail, variable_summary = analyzer.analyse()
+
+    save_dataframe(bin_detail, output_dir, "bivariate_bin_detail.csv")
+    save_dataframe(variable_summary, output_dir, "bivariate_summary.csv")
+
+    _print_summary_9b(variable_summary, output_dir)
+    log.info("########## PHASE 9b: BIVARIATE ANALYSIS - END ##########")
+    return {"bin_detail": bin_detail, "variable_summary": variable_summary}

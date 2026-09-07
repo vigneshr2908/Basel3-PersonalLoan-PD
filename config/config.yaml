@@ -55,4 +55,13 @@ eda:
   low_cardinality_threshold : 10        # <= 10 unique values -> treat as discrete / categorical
   rare_category_threshold: 0.05
   high_cardinality_threshold: 20
-    
+
+  bivariate:
+    n_bins: 10
+    monotonicity_tolerance: 0.002
+  iv_thresholds:
+    unpredictive: 0.02
+    weak: 0.10
+    medium: 0.30
+    strong: 0.50
+  

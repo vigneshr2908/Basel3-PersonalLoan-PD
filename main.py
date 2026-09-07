@@ -22,7 +22,7 @@ from src.ingestion.logger import setup_logger
 from src.utils.config_loader import load_config
 from src.utils.io_utils import load_raw_data
 from src.preprocessing.run_phase08 import run_phase08
-from src.eda.run_phase09 import run_phase09a
+from src.eda.run_phase09 import run_phase09a, run_phase09b
 
 log = setup_logger()
 
@@ -39,6 +39,9 @@ def main():
         return 1
 
     phase09a = run_phase09a(cfg, df)
+
+    # ---- Phase 9b: Bivariate Analysis ----
+    phase09b = run_phase09b(cfg, df)
 
     log.info("=========== PIPELINE RUN COMPLETE ===========")
     return 0
