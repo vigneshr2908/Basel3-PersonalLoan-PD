@@ -96,3 +96,81 @@ def assess_monotonicity(event_rates: list, tolerance: float = 0.002)-> str:
 
     return "NON_MONOTONIC"    
 
+def calculate_vif(df: pd.DataFrame, columns:list)-> pd.DataFrame:
+    """
+    Variance Inflation Factor for each numeric column.
+
+    VIF_i = 1 / (1 - R2_i), where R2_i comes from regressing column i on
+    all other columns. Computed here as the diagonal of the inverted
+    correlation matrix, which is mathematically equivalent and avoids
+    fitting N separate regressions.
+
+    Interpretation: VIF = 1 means no collinearity; VIF > 5 is commonly
+    treated as problematic; VIF > 10 as severe.
+    """
+    subset = df[columns].dropna()
+    # calculating correlation matrix
+    corr = subset.corr(method= "pearson").values
+
+    # Invert the correlation matrix
+    try:
+        inverse_corr = np.linalg.inv(corr)
+    except np.linalg.LinAlgError:
+        # Perfect collinearity makes the matrix singular. The pseudo-inverse
+        # still returns usable (very large) VIFs instead of crashing.
+        log.warning("Correlation matrix is singular; using pseudo-inverse for VIF.")
+        inverse_corr = np.linalg.pinv(corr)
+
+    vif_values = np.diag(inverse_corr)
+
+    return pd.DataFrame({
+        "variable":columns,
+        "VIF": np.round(vif_values, 4)
+    }).sort_values("vif", ascending=False).reset_index(drop=True)
+
+def cramers_v(x: pd.Series, y: pd.Series) -> float:
+    """
+    Cramer's V: association between two categorical variables, scaled 0-1.
+
+    Built on the chi-square statistic, then bias-corrected (Bergsma-Wicher)
+    because raw Cramer's V is inflated when either variable has many
+    categories relative to sample size.
+    """
+    # Creating a contingency table. Explains how frequently each combination occurs.
+    contingency = pd.crosstab(x,y)
+
+    # Cramer's V requires atleast 2 rows and 2 columns
+    if contingency.shape[0] < 2 or contingency.shape[1] < 2:
+        return 0.0
+
+    observed = contingency.values # Converting to numpy arrays
+    n = observed.sum() # total number of observations
+
+    row_totals = observed.sum(axis= 1, keepdims= True)
+    col_totals = observed.sum(axis= 0, keepdims=True)
+
+    # Expected Counts
+    expected = row_totals @ col_totals / n # @ means matrix multiplication
+
+    # Calculate chi-square
+    # measures how far the observed table is from what we'd expect if the variables were independent.
+    chi2 = ((observed - expected) ** 2 / expected).sum()
+
+    # if chi2 ~ 0, weak evidence of associateion between variables
+    # if chi2 is large, evidence of association becomes large
+
+    # Convert chi-square to phi2, This normalizes the chi-square statistic by sample size.
+    phi2 = chi2 / n
+    r, k = contingency.shape
+
+    # Bias correction
+    phi2_corrected = max(0, phi2 - (k - 1) * (r - 1) / (n - 1))
+    r_corrected = r - (r - 1) ** 2 / (n - 1)
+    k_corrected = k - (k - 1) ** 2 / (n - 1)
+
+    denominator = min(k_corrected - 1, r_corrected - 1)
+    if denominator <= 0:
+        return 0.0
+
+    return round(float(np.sqrt(phi2_corrected / denominator)), 4)    
+

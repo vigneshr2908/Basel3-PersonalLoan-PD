@@ -49,7 +49,12 @@ eda:
   skew_thresholds:
     moderate: 0.5           # |Skewness| > 0.5 -> Moderately skewed
     high: 1.0               # |Skewness| > 1.0 -> Highly skewed
-
+  correlation:
+    method: spearman
+    high_correlation_threshold: 0.70
+    vif_threshold: 5.0
+    cramers_v_threshold: 0.50
+    
   zero_inflation_threshold : 0.30       # > 30% zeroes -> flag for special binning
   near_constant_threshold : 0.95        # One value holds > 95% of rows -> low signal, consider dropping
   low_cardinality_threshold : 10        # <= 10 unique values -> treat as discrete / categorical
@@ -63,5 +68,5 @@ eda:
     unpredictive: 0.02
     weak: 0.10
     medium: 0.30
-    strong: 0.50
+    strong: 0.50  
   

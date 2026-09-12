@@ -15,6 +15,7 @@ from src.eda.target_analysis import TargetAnalyzer
 from src.eda.univariate_analysis import UnivariateAnalyzer
 from src.utils.io_utils import save_dataframe, save_dict_as_csv, load_raw_data
 from src.eda.bivariate_analysis import BivariateAnalyzer
+from src.eda.correlation_analysis import CorrelationAnalyzer
 
 log = setup_logger()
 
@@ -145,3 +146,71 @@ def run_phase09b(cfg: dict, df: pd.DataFrame = None) -> dict:
     _print_summary_9b(variable_summary, output_dir)
     log.info("########## PHASE 9b: BIVARIATE ANALYSIS - END ##########")
     return {"bin_detail": bin_detail, "variable_summary": variable_summary}
+
+def run_phase09c(cfg: dict, df: pd.DataFrame = None,
+                 variable_summary: pd.DataFrame = None) -> dict:
+    """Execute sub-phase 9c: correlation and multicollinearity analysis."""
+    log.info("########## PHASE 9c: CORRELATION & MULTICOLLINEARITY - START ##########")
+    if df is None:
+        df = load_raw_data(cfg)
+
+    target = cfg["dataset"]["target"]
+    primary_key = cfg["dataset"]["primary_key"]
+    output_dir = cfg["reports"]["phase09_directory"]
+
+    # IV values from 9b decide which variable of a redundant pair to keep.
+    # If 9c is run standalone, fall back to an empty lookup.
+    if variable_summary is not None:
+        iv_lookup = dict(zip(variable_summary["variable"], variable_summary["iv"]))
+    else:
+        log.warning("No 9b summary supplied; keep/drop advice will not use IV.")
+        iv_lookup = {}
+
+    analyzer = CorrelationAnalyzer(df, eda_config=cfg["eda"],
+                                   exclude_cols=[primary_key, target],
+                                   iv_lookup=iv_lookup)
+
+    matrix = analyzer.correlation_matrix()
+    pairs = analyzer.high_correlation_pairs(matrix)
+    vif = analyzer.vif_analysis()
+    cramers = analyzer.categorical_association()
+
+    # The matrix keeps its index (variable names), so index=False would lose them.
+    matrix.reset_index().rename(columns={"index": "variable"}).to_csv(
+        f"{output_dir}/correlation_matrix.csv", index=False)
+    log.info("Saved artefact | %s/correlation_matrix.csv", output_dir)
+
+    save_dataframe(pairs, output_dir, "high_correlation_pairs.csv")
+    save_dataframe(vif, output_dir, "vif_analysis.csv")
+    save_dataframe(cramers, output_dir, "categorical_association.csv")
+
+    _print_summary_9c(pairs, vif, cramers, output_dir)
+    log.info("########## PHASE 9c: CORRELATION & MULTICOLLINEARITY - END ##########")
+    return {"matrix": matrix, "pairs": pairs, "vif": vif, "cramers": cramers}
+
+def _print_summary_9c(pairs, vif, cramers, output_dir):
+    """Console summary of sub-phase 9c."""
+    flagged_vif = vif[vif["severity"] != "ACCEPTABLE"]
+    flagged_cramers = cramers[cramers["assessment"] == "HIGH_ASSOCIATION"]
+
+    print("\n" + "=" * 88)
+    print("PHASE 9c SUMMARY - CORRELATION & MULTICOLLINEARITY")
+    print("=" * 88)
+    print(f"Numeric variables       : {len(vif)}")
+    print(f"High-correlation pairs  : {len(pairs)}")
+    print(f"Variables with high VIF : {len(flagged_vif)}")
+    print(f"Categorical pairs flagged: {len(flagged_cramers)}")
+    print(f"Artefacts written to    : {output_dir}/")
+    print("=" * 88)
+
+    if not pairs.empty:
+        print("\nREDUNDANT PAIRS - resolve in Phase 12 (keep higher IV)")
+        print("-" * 88)
+        print(pairs.to_string(index=False))
+    else:
+        print("\nNo variable pairs exceed the correlation threshold.")
+
+    print("\nTOP 5 VIF")
+    print("-" * 88)
+    print(vif.head(5).to_string(index=False))
+    print()
