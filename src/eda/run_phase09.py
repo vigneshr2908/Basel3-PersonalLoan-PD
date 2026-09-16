@@ -16,6 +16,9 @@ from src.eda.univariate_analysis import UnivariateAnalyzer
 from src.utils.io_utils import save_dataframe, save_dict_as_csv, load_raw_data
 from src.eda.bivariate_analysis import BivariateAnalyzer
 from src.eda.correlation_analysis import CorrelationAnalyzer
+from pathlib import Path
+from src.eda.eda_visualizer import EDAVisualizer
+from src.eda.eda_report import generate_eda_report
 
 log = setup_logger()
 
@@ -214,3 +217,53 @@ def _print_summary_9c(pairs, vif, cramers, output_dir):
     print("-" * 88)
     print(vif.head(5).to_string(index=False))
     print()
+
+def run_phase09d(cfg: dict, phase09a: dict, phase09b: dict, phase09c: dict) -> dict:
+    """
+    Execute sub-phase 9d: charts + consolidated report.
+
+    Takes the in-memory results of 9a-9c rather than reloading CSVs, since
+    this always runs immediately after them in the same pipeline pass.
+    """
+    log.info("########## PHASE 9d: VISUALISATIONS & REPORT - START ##########")
+    output_dir = cfg["reports"]["phase09_directory"]
+
+    visualizer = EDAVisualizer(output_dir, cfg["eda"]["visualization"])
+    chart_paths = visualizer.generate_all(
+        phase09b["variable_summary"], phase09b["bin_detail"], phase09c["matrix"]
+    )
+
+    # The report is written directly inside output_dir, so image links inside
+    # it must be relative to THAT folder (e.g. "plots/iv_ranking.png"), not
+    # relative to the project root where chart_paths currently point.
+    report_relative_paths = {
+        name: str(Path(path).relative_to(output_dir))
+        for name, path in chart_paths.items()
+    }
+
+    report_path = generate_eda_report(
+        target_summary=phase09a["target_summary"],
+        numeric_diag=phase09a["numeric_diagnostics"],
+        categorical_diag=phase09a["categorical_diagnostics"],
+        variable_summary=phase09b["variable_summary"],
+        pairs=phase09c["pairs"],
+        vif=phase09c["vif"],
+        chart_paths=report_relative_paths,
+        output_path=f"{output_dir}/Phase09_EDA_Report.md",
+    )
+
+    _print_summary_9d(chart_paths, report_path)
+    log.info("########## PHASE 9d: VISUALISATIONS & REPORT - END ##########")
+    return {"chart_paths": chart_paths, "report_path": str(report_path)}
+
+def _print_summary_9d(chart_paths: dict, report_path) -> None:
+    """Console summary of sub-phase 9d."""
+    print("\n" + "=" * 72)
+    print("PHASE 9d SUMMARY - VISUALISATIONS & CONSOLIDATED REPORT")
+    print("=" * 72)
+    print(f"Charts generated        : {len(chart_paths)}")
+    for name, path in chart_paths.items():
+        print(f"  {name:22}: {path}")
+    print(f"Consolidated report     : {report_path}")
+    print("=" * 72)
+    print("\nPHASE 9 (9a-9d) COMPLETE\n")

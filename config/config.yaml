@@ -54,6 +54,9 @@ eda:
     high_correlation_threshold: 0.70
     vif_threshold: 5.0
     cramers_v_threshold: 0.50
+  visualization:
+    figure_dpi: 120
+    top_n_predictors: 4
     
   zero_inflation_threshold : 0.30       # > 30% zeroes -> flag for special binning
   near_constant_threshold : 0.95        # One value holds > 95% of rows -> low signal, consider dropping
