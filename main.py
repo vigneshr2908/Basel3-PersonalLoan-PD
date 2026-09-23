@@ -23,6 +23,7 @@ from src.utils.config_loader import load_config
 from src.utils.io_utils import load_raw_data
 from src.preprocessing.run_phase08 import run_phase08
 from src.eda.run_phase09 import run_phase09a, run_phase09b, run_phase09c, run_phase09d
+from src.eda.run_phase10 import run_phase10
 
 log = setup_logger()
 
@@ -49,6 +50,9 @@ def main():
 
     # ---- Phase 9d: Visualisations & Consolidated Report ----
     phase09d = run_phase09d(cfg, phase09a, phase09b, phase09c)
+
+    # ---- Phase 10: Statistical Analysis ----
+    phase10 = run_phase10(cfg, df, phase09b["bin_detail"])
 
     log.info("=========== PIPELINE RUN COMPLETE ===========")
     return 0

@@ -10,6 +10,7 @@ Project: Basel III PD Modelling
 
 import numpy as np
 import pandas as pd
+from scipy import stats as scipy_stats
 
 from src.ingestion.logger import setup_logger
 
@@ -174,3 +175,60 @@ def cramers_v(x: pd.Series, y: pd.Series) -> float:
 
     return round(float(np.sqrt(phi2_corrected / denominator)), 4)    
 
+def test_numeric_association(series: pd.Series, target: pd.Series, alpha: float = 0.05) -> dict:
+    """ Purpose: test whether a numerical feature behaves differently between defaulters and non-defaulters using Mann–Whitney U. """
+    group0 = series[target == 0].dropna()
+    group1 = series[target == 1].dropna()
+
+    if len(group0) < 5 or len(group1) < 5:
+        return {"statistic": None, "p_value": None, "significant": None,
+                "note": "Insufficient sample"}
+
+    stat, p_value = scipy_stats.mannwhitneyu(group0, group1, alternative= "two-sided")
+    return {"statistic": round(float(stat), 2), "p_value": round(float(p_value), 6),
+            "significant": bool(p_value < alpha)}
+
+def test_categorical_association(series, target, alpha=0.05):
+    "Purpose: test whether a categorical variable is associated with default using Chi-square."
+
+    contingency = pd.crosstab(series, target)
+    if contingency.shape[0] < 2:
+        return {"statistic": None, "p_value": None, "significant": None,
+                "note": "insufficient_categories"}
+
+    chi2, p_value, dof, _ = scipy_stats.chi2_contingency(contingency)
+    return {"statistic": round(float(chi2), 2), "p_value": round(float(p_value), 6),
+            "dof": int(dof), "significant": bool(p_value < alpha)}
+
+def test_normality(series, sample_cap = 5000, alpha = 0.05):
+    "Purpose: determine whether a numerical feature is consistent with a normal distribution using the Shapiro–Wilk test."
+
+    s = series.dropna()
+    if len(s) > sample_cap:
+        s = s.sample(sample_cap, random_state=42)
+    """
+    Because with extremely large datasets, Shapiro-Wilk can detect tiny deviations from normality and 
+    return extremely small p-values even when the deviation is practically unimportant.
+    """
+
+    stat, p_value = scipy_stats.shapiro(s)
+    return {"statistic": round(float(stat), 4), "p_value": round(float(p_value), 6),
+            "is_normal": bool(p_value >= alpha), "n_tested": len(s)}
+
+def wilson_confidence_interval(successes: int, n: int, confidence: float = 0.95) -> tuple:
+    """
+    Wilson score interval for a binomial proportion (here, a bin's default
+    rate). Preferred over the normal approximation because it stays valid
+    for small n and for proportions near 0 or 1 - exactly the conditions
+    in thin bins.
+    """
+    if n == 0:
+        return (None, None)
+
+    z = scipy_stats.norm.ppf(1 - (1 - confidence) / 2)
+    p = successes / n
+    denominator = 1 + z**2 / n
+    center = (p + z**2 / (2 * n)) / denominator
+    margin = (z * np.sqrt(p * (1 - p) / n + z**2 / (4 * n**2))) / denominator
+
+    return (round(max(0, center - margin) * 100, 3), round(min(1, center + margin) * 100, 3))
